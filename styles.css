@@ -1,0 +1,35 @@
+body {
+  background-color: #bfbfbf;
+}
+
+#spark {
+  /* 1. Animation Properties */
+  animation-name: pulse;
+  animation-duration: 0.5s; /* Time for one pulse cycle */
+  animation-iteration-count: infinite; /* Loop forever */
+  animation-timing-function: ease-in; /* Smooth start and end */
+
+  /* 2. Crucial for Centered Scaling in SVG */
+  /* Ensures the scaling happens from the element's center, not the SVG's corner */
+  transform-origin: 35% 15%;
+}
+
+/* 3. Keyframes Definition */
+
+@keyframes pulse {
+  0% {
+    /* Start: Normal size, no rotation */
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    /* Midpoint: Peak pulse size, half rotation */
+    transform: scale(1.15);
+    opacity: 0.6;
+  }
+  100% {
+    /* End: Return to normal size, full rotation */
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
